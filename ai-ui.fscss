@@ -380,10 +380,14 @@
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background var(--ai-duration) var(--ai-ease), transform 100ms ease;
+  transition: background var(--ai-duration) var(--ai-ease), transform 100ms ease, box-shadow var(--ai-duration) var(--ai-ease);
 }
 @use(sel):hover {
   background: var(--ai-accent-2);
+}
+@use(sel):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ai-ring);
 }
 @use(sel):active {
   transform: scale(0.96);
@@ -393,7 +397,6 @@
   cursor: not-allowed;
 }
 `}
-
 /* ---------- Streaming / thinking ---------- */
 @define ai-stream(sel:.ai-stream){`
 @use(sel){
