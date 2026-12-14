@@ -708,3 +708,17 @@
   @ai-root(@use(root))
   @ai-theme-dashboard(@use(root))
 `}
+/* ---------- Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ai-message {
+    animation: none !important;
+  }
+  .ai-stream::after {
+    animation: none !important;
+    opacity: 1;
+  }
+  .ai-thinking .ai-dot {
+    animation: none !important;
+    opacity: 0.7;
+  }
+}
